@@ -110,11 +110,11 @@
   #stage{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
   #stage:active{cursor:grabbing}
   #confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-  .final-title{position:absolute;left:0;right:0;top:7%;text-align:center;pointer-events:none;opacity:0;transform:translateY(-20px) scale(.96);transition:all 1s cubic-bezier(.2,.8,.2,1)}
+  .final-title{position:absolute;left:0;right:0;top:5%;padding:0 16px;text-align:center;pointer-events:none;opacity:0;transform:translateY(-20px) scale(.96);transition:all 1s cubic-bezier(.2,.8,.2,1)}
   .final-title.in{opacity:1;transform:none}
-  .final-title h2{margin:0;font-size:clamp(26px,4.6vw,58px)}
+  .final-title h2{margin:0;font-size:clamp(24px,3.8vw,48px);line-height:1.1}
   .final-title p{margin-top:10px;color:var(--muted);font-size:15px}
-  .replay{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);padding:12px 24px;border-radius:99px;border:1px solid #ffffff30;background:#ffffff10;color:#fff;font:600 15px Manrope;cursor:pointer;opacity:0;transition:opacity .6s,background .3s;backdrop-filter:blur(8px)}
+  .replay{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);padding:12px 24px;border-radius:99px;border:1px solid #ffffff30;background:#ffffff10;color:#fff;font:600 15px Manrope;cursor:pointer;opacity:0;transition:opacity .6s,background .3s;backdrop-filter:blur(8px)}
   .replay.in{opacity:1}
   .replay:hover{background:var(--pink)}
   footer{text-align:center;padding:40px 24px;color:var(--muted);font-size:14px;background:#0d060a}
@@ -210,8 +210,8 @@
 </section>
 
 <div class="pre-final">
-  <p class="reveal">Елена Эдуардовна печатает ответ…</p>
-  <p class="reveal" style="margin-top:24px;color:var(--pink2);font-weight:800">Её официальный ответ на «деплой кднес?»:</p>
+  <p class="reveal">Елена Эдуардовна, ты столько раз ответила «нет» на «деплой кднес?», что мы решили тоже кое-что тебе ответить…</p>
+  <p class="reveal" style="margin-top:24px;color:var(--pink2);font-weight:800">…и вот наш подарок лично тебе от всей команды разработки:</p>
   <div class="arrow">👇</div>
 </div>
 
@@ -219,10 +219,10 @@
   <canvas id="stage"></canvas>
   <canvas id="confetti"></canvas>
   <div class="final-title" id="finalTitle">
-    <h2>Деплой кднес? <em>Вот ответ</em> 💅</h2>
-    <p>Статус деплоя: <b style="color:#3ddc84">Won't deploy</b> · можно покрутить мышкой</p>
+    <h2><em>Елена Эдуардовна</em> джан,<br>это тебе 💗</h2>
+    <p>С любовью от всей команды разработки — за каждое «нет» на «деплой кднес?» · можно покрутить мышкой</p>
   </div>
-  <button class="replay" id="replay">↻ Спросить про деплой ещё раз</button>
+  <button class="replay" id="replay">↻ Посмотреть ещё раз</button>
 </section>
 
 <footer>Сделано командой разработки. Багов нет. Наверное.</footer>
@@ -309,7 +309,7 @@ scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
 camera.position.set(0, 2.2, 9);
 const controls = new OrbitControls(camera, canvas);
-controls.target.set(0, 1.9, 0);
+controls.target.set(0, 2.15, 0);
 controls.enableZoom = false; controls.enablePan = false; controls.enableDamping = true;
 controls.minPolarAngle = Math.PI * 0.3; controls.maxPolarAngle = Math.PI * 0.55;
 
