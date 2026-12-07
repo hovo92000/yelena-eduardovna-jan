@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Елена Эдуардовна — Главный QA</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐞</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#e0417f; --pink2:#ff7ab0; --ink:#160b12; --ink2:#24121d; --paper:#fff4f8; --muted:#b58ea2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--paper);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden}
+  h1,h2,h3{font-family:Unbounded,sans-serif;letter-spacing:-.02em}
+  section{padding:120px 24px;position:relative}
+  .wrap{max-width:1100px;margin:0 auto}
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;align-items:center;overflow:hidden;
+    background:radial-gradient(1200px 600px at 80% 10%,#4a1530 0%,transparent 60%),radial-gradient(900px 500px at 0% 100%,#2c0f22 0%,transparent 60%),var(--ink)}
+  .tag{display:inline-flex;gap:10px;align-items:center;padding:8px 16px;border:1px solid #ffffff22;border-radius:99px;font-size:14px;color:var(--pink2);background:#ffffff08}
+  .dot{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 12px #3ddc84}
+  .hero h1{font-size:clamp(44px,9vw,120px);line-height:.95;margin:28px 0 24px;font-weight:800}
+  .hero h1 span{background:linear-gradient(90deg,var(--pink),var(--pink2),#ffc2da);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{font-size:clamp(18px,2.2vw,24px);max-width:640px;color:#e8cbd9;line-height:1.5}
+  .scroll-hint{margin-top:48px;color:var(--muted);font-size:14px;display:flex;gap:10px;align-items:center}
+  .scroll-hint i{width:22px;height:36px;border:2px solid var(--muted);border-radius:12px;position:relative}
+  .scroll-hint i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--pink2);animation:wheel 1.6s infinite}
+  @keyframes wheel{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(12px)}}
+  .bug{position:absolute;font-size:28px;animation:crawl linear infinite;opacity:.8;pointer-events:none}
+  @keyframes crawl{from{transform:translateX(-10vw) rotate(90deg)}to{transform:translateX(110vw) rotate(90deg)}}
+  .bug.dead{animation-play-state:paused;filter:grayscale(1);opacity:.4}
+
+  /* STATS */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+  .stat{padding:32px;border-radius:24px;background:linear-gradient(160deg,#2a1422,#1b0d16);border:1px solid #ffffff12}
+  .stat b{display:block;font-family:Unbounded;font-size:clamp(40px,5vw,56px);color:var(--pink2);line-height:1}
+  .stat span{display:block;margin-top:12px;color:#d9b9c9;line-height:1.4}
+  .stat small{display:block;margin-top:8px;color:var(--muted);font-size:12px}
+  h2{font-size:clamp(30px,5vw,56px);margin-bottom:48px}
+  h2 em{font-style:normal;color:var(--pink2)}
+
+  /* POWERS */
+  .powers{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .power{padding:30px;border-radius:24px;background:#ffffff06;border:1px solid #ffffff12;transition:transform .3s,border-color .3s,background .3s}
+  .power:hover{transform:translateY(-6px) rotate(-.5deg);border-color:var(--pink);background:#e0417f12}
+  .power .ic{font-size:40px}
+  .power h3{font-size:20px;margin:18px 0 10px}
+  .power p{color:#d9b9c9;line-height:1.5}
+
+  /* TICKET */
+  .ticket{max-width:760px;margin:0 auto;background:#fff;color:#172b4d;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px #0008;font-family:-apple-system,system-ui,sans-serif}
+  .ticket .top{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;background:#f4f5f7;border-bottom:1px solid #dfe1e6;font-size:14px;color:#5e6c84}
+  .ticket .top b{color:#0052cc}
+  .ticket .body{padding:26px 22px}
+  .ticket h3{font-family:inherit;font-size:22px;letter-spacing:0;margin-bottom:18px}
+  .meta{display:grid;grid-template-columns:140px 1fr;gap:10px 16px;font-size:14px;margin-bottom:20px}
+  .meta dt{color:#5e6c84}
+  .pill{display:inline-block;padding:2px 8px;border-radius:4px;font-weight:700;font-size:12px;text-transform:uppercase}
+  .red{background:#ffebe6;color:#bf2600}.purple{background:#eae6ff;color:#403294}.yellow{background:#fff0b3;color:#7a5c00}
+  .ticket ol{padding-left:20px;line-height:1.8;font-size:15px}
+  .comment{margin-top:20px;padding:14px;border-radius:8px;background:#f4f5f7;font-size:14px;line-height:1.5}
+  .comment b{color:#0052cc}
+
+  /* QUOTES */
+  .quotes{overflow:hidden;padding:20px 0;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+  .track{display:flex;gap:20px;width:max-content;animation:marq 40s linear infinite}
+  .quotes:hover .track{animation-play-state:paused}
+  @keyframes marq{to{transform:translateX(-50%)}}
+  .q{padding:22px 28px;border-radius:99px;background:#ffffff0a;border:1px solid #ffffff14;font-size:20px;white-space:nowrap}
+  .q::before{content:"«";color:var(--pink2)}.q::after{content:"»";color:var(--pink2)}
+
+  /* FINALE */
+  .pre-final{text-align:center;padding:160px 24px 60px}
+  .pre-final p{font-size:clamp(18px,2.4vw,26px);color:#e8cbd9;max-width:720px;margin:0 auto;line-height:1.5}
+  .pre-final .arrow{margin-top:40px;font-size:40px;animation:bob 1.4s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(12px)}}
+  .final{height:100vh;min-height:620px;padding:0;overflow:hidden;
+    background:radial-gradient(60% 60% at 50% 60%,#5a1a3a 0%,#1d0b15 60%,#0d060a 100%)}
+  #stage{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+  #stage:active{cursor:grabbing}
+  #confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .final-title{position:absolute;left:0;right:0;top:7%;text-align:center;pointer-events:none;opacity:0;transform:translateY(-20px) scale(.96);transition:all 1s cubic-bezier(.2,.8,.2,1)}
+  .final-title.in{opacity:1;transform:none}
+  .final-title h2{margin:0;font-size:clamp(26px,4.6vw,58px)}
+  .final-title p{margin-top:10px;color:var(--muted);font-size:15px}
+  .replay{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);padding:12px 24px;border-radius:99px;border:1px solid #ffffff30;background:#ffffff10;color:#fff;font:600 15px Manrope;cursor:pointer;opacity:0;transition:opacity .6s,background .3s;backdrop-filter:blur(8px)}
+  .replay.in{opacity:1}
+  .replay:hover{background:var(--pink)}
+  footer{text-align:center;padding:40px 24px;color:var(--muted);font-size:14px;background:#0d060a}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="bug" style="top:18%;animation-duration:22s">🐞</div>
+  <div class="bug" style="top:72%;animation-duration:31s;animation-delay:-12s">🪲</div>
+  <div class="bug" style="top:45%;animation-duration:27s;animation-delay:-5s">🐛</div>
+  <div class="wrap">
+    <div class="tag"><span class="dot"></span> QA · статус: ищет баги прямо сейчас</div>
+    <h1>Елена<br><span>Эдуардовна</span></h1>
+    <p class="lead">Главный QA. Гроза багов. Человек, из-за которого слово «готово» в нашей команде звучит как вопрос.</p>
+    <div class="scroll-hint"><i></i> листай вниз — тест-кейс ещё не пройден</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="reveal">Отчёт о <em>работе</em></h2>
+    <div class="stats">
+      <div class="stat reveal"><b data-count="9999">0</b><span>багов найдено</span><small>и это только те, что она завела в Jira</small></div>
+      <div class="stat reveal"><b data-count="777">0</b><span>раз сказано «а у меня не работает»</span><small>у неё действительно не работало</small></div>
+      <div class="stat reveal"><b data-count="404">0</b><span>тикетов переоткрыто</span><small>некоторые — дважды за минуту</small></div>
+      <div class="stat reveal"><b>0<sup style="font-size:.4em">*</sup></b><span>багов ушло в прод</span><small>*по её версии. по нашей — тоже, она бы не пустила</small></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="reveal">Её <em>суперсилы</em></h2>
+    <div class="powers">
+      <div class="power reveal"><div class="ic">🔍</div><h3>Пиксельное зрение</h3><p>Видит, что кнопка съехала на 1px. На телефоне. С другого конца офиса.</p></div>
+      <div class="power reveal"><div class="ic">💥</div><h3>Ломает с первого клика</h3><p>То, что разработчик проверял неделю, падает от её первого нажатия. Магия.</p></div>
+      <div class="power reveal"><div class="ic">📜</div><h3>Steps to reproduce</h3><p>Описывает баг так подробно, что по нему можно снимать сериал. Шесть сезонов.</p></div>
+      <div class="power reveal"><div class="ic">🧘‍♀️</div><h3>Терпение</h3><p>Выслушивает «у меня локально всё работает» и даже не закатывает глаза. Почти.</p></div>
+      <div class="power reveal"><div class="ic">🕵️‍♀️</div><h3>Edge cases</h3><p>Вводит эмодзи в поле телефона, 500 символов в имя и дату рождения 31 февраля. Просто потому что может.</p></div>
+      <div class="power reveal"><div class="ic">🛡️</div><h3>Последний рубеж</h3><p>Между нашим кодом и пользователями стоит только она. И за это ей огромное спасибо.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="reveal">Типичный <em>тикет</em></h2>
+    <div class="ticket reveal">
+      <div class="top"><span><b>BUG-1337</b> · Project: Всё</span><span>Reopened ×7</span></div>
+      <div class="body">
+        <h3>Разработчик говорит, что «всё работает»</h3>
+        <dl class="meta">
+          <dt>Priority</dt><dd><span class="pill red">Blocker</span></dd>
+          <dt>Status</dt><dd><span class="pill purple">Reopened</span></dd>
+          <dt>Reporter</dt><dd>Елена Эдуардовна</dd>
+          <dt>Assignee</dt><dd>Разработчик, который был уверен в себе</dd>
+          <dt>Environment</dt><dd><span class="pill yellow">Любое, где она</span></dd>
+        </dl>
+        <b>Steps to reproduce:</b>
+        <ol>
+          <li>Получить от разработчика сообщение «готово, можно тестить».</li>
+          <li>Открыть страницу.</li>
+          <li>Нажать на любую кнопку.</li>
+        </ol>
+        <p style="margin-top:12px;font-size:15px"><b>Ожидаемый результат:</b> работает. <b>Фактический:</b> нет.</p>
+        <div class="comment"><b>Разработчик:</b> не воспроизводится 🤷<br><b>Елена Эдуардовна:</b> приложила видео, 4 скриншота, логи и HAR-файл.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-left:0;padding-right:0">
+  <div class="wrap" style="padding:0 24px"><h2 class="reveal">Цитаты <em>великой</em></h2></div>
+  <div class="quotes">
+    <div class="track">
+      <div class="q">А вы точно это тестировали?</div><div class="q">Это не фича, это баг</div><div class="q">Переоткрыла</div><div class="q">На моём устройстве воспроизводится</div><div class="q">Почистила кэш. Не помогло</div><div class="q">А если нажать два раза?</div><div class="q">Где описание задачи?</div><div class="q">В Safari не работает</div>
+      <div class="q">А вы точно это тестировали?</div><div class="q">Это не фича, это баг</div><div class="q">Переоткрыла</div><div class="q">На моём устройстве воспроизводится</div><div class="q">Почистила кэш. Не помогло</div><div class="q">А если нажать два раза?</div><div class="q">Где описание задачи?</div><div class="q">В Safari не работает</div>
+    </div>
+  </div>
+</section>
+
+<div class="pre-final">
+  <p class="reveal">Елена Эдуардовна, спасибо за каждый найденный баг, каждый переоткрытый тикет и каждое «а у меня не работает». Мы долго думали, чем ответить на всё это…</p>
+  <p class="reveal" style="margin-top:24px;color:var(--pink2);font-weight:800">…и вот наш официальный ответ от всей команды разработки:</p>
+  <div class="arrow">👇</div>
+</div>
+
+<section class="final" id="final">
+  <canvas id="stage"></canvas>
+  <canvas id="confetti"></canvas>
+  <div class="final-title" id="finalTitle">
+    <h2>С любовью, <em>Елена Эдуардовна</em> 💅</h2>
+    <p>Статус: <b style="color:#3ddc84">Won't fix</b> · можно покрутить мышкой</p>
+  </div>
+  <button class="replay" id="replay">↻ Переоткрыть</button>
+</section>
+
+<footer>Сделано командой разработки. Багов нет. Наверное.</footer>
+
+<script>
+  // reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.2});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  // counters
+  const co = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; co.unobserve(e.target);
+    const el = e.target, to = +el.dataset.count, t0 = performance.now();
+    (function tick(t){ const k = Math.min(1,(t-t0)/1800), v = 1-Math.pow(1-k,4); el.textContent = Math.round(to*v).toLocaleString('ru-RU'); if (k<1) requestAnimationFrame(tick); })(t0);
+  }), {threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(el => co.observe(el));
+  // squash the bugs
+  document.querySelectorAll('.bug').forEach(b => { b.style.pointerEvents='auto'; b.style.cursor='pointer'; b.onclick = () => b.classList.add('dead'); });
+</script>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const section = document.getElementById('final');
+const canvas = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environmentIntensity = 0.7;
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+camera.position.set(0, 2.2, 9);
+const controls = new OrbitControls(camera, canvas);
+controls.target.set(0, 1.9, 0);
+controls.enableZoom = false; controls.enablePan = false; controls.enableDamping = true;
+controls.minPolarAngle = Math.PI * 0.3; controls.maxPolarAngle = Math.PI * 0.55;
+
+const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(3, 5, 4); scene.add(key);
+const rim = new THREE.DirectionalLight(0xff6fa8, 3); rim.position.set(-4, 3, -4); scene.add(rim);
+scene.add(new THREE.AmbientLight(0xffd6e6, 0.35));
+
+// ---------- the hand (procedural, single merged mesh) ----------
+const parts = [];
+const add = (g, m) => { g.applyMatrix4(m); parts.push(g.toNonIndexed ? g : g); };
+const M = (x=0,y=0,z=0, sx=1,sy=1,sz=1, rx=0,ry=0,rz=0) =>
+  new THREE.Matrix4().compose(new THREE.Vector3(x,y,z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,rz)), new THREE.Vector3(sx,sy,sz));
+
+// base cuff + wrist
+add(new THREE.CylinderGeometry(0.68, 0.72, 0.26, 64), M(0,0.13,0, 1,1,0.75));
+add(new THREE.TorusGeometry(0.66, 0.11, 24, 64), M(0,0.22,0, 1,0.75,1, Math.PI/2));
+add(new THREE.CylinderGeometry(0.56, 0.62, 0.6, 64), M(0,0.5,0, 1,1,0.72));
+// fist body
+add(new THREE.SphereGeometry(1, 64, 48), M(0,1.08,0, 0.98,0.86,0.62));
+// middle finger
+add(new THREE.CapsuleGeometry(0.25, 1.45, 16, 40), M(-0.12,2.33,0.04, 1,1,0.9, 0,0,0.02));
+// curled fingers
+function curled(x, top, r, lean=0){
+  const c = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(x, top-0.45, -0.22),
+    new THREE.Vector3(x+lean*0.3, top-0.02, -0.02),
+    new THREE.Vector3(x+lean*0.6, top-0.08, 0.32),
+    new THREE.Vector3(x+lean, top-0.5, 0.48),
+  ]);
+  parts.push(new THREE.TubeGeometry(c, 48, r, 32, false));
+  const a = c.getPoint(0), b = c.getPoint(1);
+  parts.push(new THREE.SphereGeometry(r, 32, 24).translate(a.x,a.y,a.z));
+  parts.push(new THREE.SphereGeometry(r, 32, 24).translate(b.x,b.y,b.z));
+}
+curled(-0.62, 1.86, 0.23, -0.04);
+curled( 0.37, 1.93, 0.225, 0.02);
+curled( 0.79, 1.74, 0.19, 0.05);
+// thumb wrapping the front
+{
+  const c = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-0.86, 0.72, -0.05),
+    new THREE.Vector3(-0.8, 1.0, 0.38),
+    new THREE.Vector3(-0.35, 1.13, 0.6),
+    new THREE.Vector3(0.05, 1.12, 0.6),
+  ]);
+  parts.push(new THREE.TubeGeometry(c, 48, 0.2, 32, false));
+  const a = c.getPoint(0), b = c.getPoint(1);
+  parts.push(new THREE.SphereGeometry(0.2, 32, 24).translate(a.x,a.y,a.z));
+  parts.push(new THREE.SphereGeometry(0.2, 32, 24).translate(b.x,b.y,b.z));
+}
+const handGeo = mergeGeometries(parts.map(g => { const n = g.index ? g.toNonIndexed() : g; for (const k of Object.keys(n.attributes)) if (!['position','normal','uv'].includes(k)) n.deleteAttribute(k); return n; }));
+
+// pink PLA with visible 3D-print layer lines
+const mat = new THREE.MeshPhysicalMaterial({ color: 0xb81d58, roughness: 0.62, sheen: 0.35, sheenColor: new THREE.Color(0xff9cc4), sheenRoughness: 0.5, clearcoat: 0.15, clearcoatRoughness: 0.6 });
+mat.onBeforeCompile = (s) => {
+  s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying float vLayerY;')
+    .replace('#include <begin_vertex>', '#include <begin_vertex>\nvLayerY = position.y;');
+  s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vLayerY;')
+    .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+      {
+        float ph = vLayerY * 150.0;
+        float fade = 1.0 - smoothstep(0.6, 1.4, fwidth(ph));
+        vec3 up = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
+        vec3 t = up - normal * dot(up, normal);
+        normal = normalize(normal + t * cos(ph) * 0.22 * fade);
+      }`);
+};
+const hand = new THREE.Mesh(handGeo, mat);
+const handPivot = new THREE.Group(); handPivot.add(hand); scene.add(handPivot);
+
+// glow ring + contact shadow
+function radialTex(stops){ const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); const gr = g.createRadialGradient(128,128,0,128,128,128); stops.forEach(([o,col]) => gr.addColorStop(o,col)); g.fillStyle = gr; g.fillRect(0,0,256,256); return new THREE.CanvasTexture(c); }
+const shadow = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.2), new THREE.MeshBasicMaterial({ map: radialTex([[0,'rgba(0,0,0,.75)'],[.45,'rgba(0,0,0,.35)'],[1,'rgba(0,0,0,0)']]), transparent: true, depthWrite: false }));
+shadow.rotation.x = -Math.PI/2; shadow.position.y = 0.005; scene.add(shadow);
+const ringMat = new THREE.MeshBasicMaterial({ map: radialTex([[0,'rgba(255,90,160,0)'],[.62,'rgba(255,90,160,0)'],[.7,'rgba(255,120,180,1)'],[.78,'rgba(255,90,160,0)'],[1,'rgba(0,0,0,0)']]), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+const ring = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), ringMat); ring.rotation.x = -Math.PI/2; ring.position.y = 0.01; scene.add(ring);
+const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: radialTex([[0,'rgba(255,110,170,.55)'],[.5,'rgba(255,60,140,.12)'],[1,'rgba(0,0,0,0)']]), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+halo.scale.set(7, 7, 1); halo.position.set(0, 1.8, -1.5); scene.add(halo);
+
+// sparkles
+const SP = 220, spGeo = new THREE.BufferGeometry(), spPos = new Float32Array(SP*3), spSeed = new Float32Array(SP);
+for (let i=0;i<SP;i++){ spSeed[i]=Math.random(); }
+spGeo.setAttribute('position', new THREE.BufferAttribute(spPos, 3));
+const spMat = new THREE.PointsMaterial({ size: 0.05, color: 0xffb3d1, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+scene.add(new THREE.Points(spGeo, spMat));
+
+// ---------- confetti (2D overlay) ----------
+const cc = document.getElementById('confetti'), cx = cc.getContext('2d');
+let confetti = [];
+function burst(){
+  const w = cc.width, h = cc.height, cols = ['#ff7ab0','#e0417f','#ffd1e3','#ffffff','#ffcf5a','#b86bff'];
+  for (let i=0;i<220;i++){
+    const a = -Math.PI/2 + (Math.random()-.5)*1.9, sp = (8 + Math.random()*16) * devicePixelRatio;
+    confetti.push({ x: w/2 + (Math.random()-.5)*w*0.1, y: h*0.72, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp, r: Math.random()*6.28, vr: (Math.random()-.5)*.4, s: (5+Math.random()*7)*devicePixelRatio, c: cols[i%cols.length], life: 1 });
+  }
+}
+function drawConfetti(){
+  cx.clearRect(0,0,cc.width,cc.height);
+  confetti = confetti.filter(p => p.y < cc.height + 40);
+  for (const p of confetti){
+    p.vy += 0.35*devicePixelRatio; p.vx *= 0.985; p.vy *= 0.985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.scale(1, Math.cos(p.r*2)); cx.fillStyle = p.c; cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2); cx.restore();
+  }
+}
+
+// ---------- animation ----------
+const title = document.getElementById('finalTitle'), replay = document.getElementById('replay');
+let t0 = null, burstDone = false, visible = false;
+const clamp = (v,a=0,b=1) => Math.min(b, Math.max(a, v));
+const easeOutCubic = k => 1 - Math.pow(1-k, 3);
+const easeOutBack = k => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3*Math.pow(k-1,3) + c1*Math.pow(k-1,2); };
+
+function start(){ t0 = performance.now(); burstDone = false; title.classList.remove('in'); replay.classList.remove('in'); }
+replay.onclick = start;
+
+function resize(){
+  const w = section.clientWidth, h = section.clientHeight;
+  renderer.setSize(w, h, false);
+  cc.width = w*devicePixelRatio; cc.height = h*devicePixelRatio;
+  camera.aspect = w/h;
+  camera.position.setLength(w/h < 0.8 ? 12.8 : 9.5);
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && t0 === null && e.intersectionRatio > 0.55) start(); }, { threshold: [0, 0.55] }).observe(section);
+
+function frame(now){
+  requestAnimationFrame(frame);
+  if (!visible) return;
+  const t = t0 === null ? -1 : (now - t0) / 1000;
+  const time = now / 1000;
+
+  if (t < 0){ handPivot.position.y = -8; }
+  else {
+    // rise with overshoot + spin into place
+    const k = clamp(t / 2.1);
+    const idle = clamp((t - 2.4) / 1.5);
+    handPivot.position.y = -7 + 7 * easeOutBack(k) + idle * Math.sin(time*1.3)*0.06;
+    handPivot.rotation.y = -Math.PI*4 * (1 - easeOutCubic(k)) + idle * Math.sin(time*0.7)*0.4;
+    handPivot.rotation.z = (1 - easeOutCubic(k)) * 0.4;
+    const s = 0.55 + 0.45*easeOutCubic(k);
+    // squash & stretch when it lands
+    const land = t - 1.35, sq = land > 0 ? Math.exp(-land*4) * Math.sin(land*16) * 0.12 : 0;
+    handPivot.scale.set(s*(1+sq*0.6), s*(1-sq), s*(1+sq*0.6));
+
+    if (t > 1.3 && !burstDone){ burstDone = true; burst(); }
+    if (t > 1.9) title.classList.add('in');
+    if (t > 3) replay.classList.add('in');
+  }
+
+  // shadow follows height
+  const hy = Math.max(0, handPivot.position.y);
+  shadow.material.opacity = clamp(1 - Math.abs(handPivot.position.y)*0.35);
+  shadow.scale.setScalar(1 + hy*0.3);
+  // ring pulse
+  const rp = t > 1.2 ? (t - 1.2) % 2.6 : -1;
+  ring.scale.setScalar(rp < 0 ? 0.01 : 0.6 + rp*1.2);
+  ringMat.opacity = rp < 0 ? 0 : Math.max(0, 1 - rp/1.6);
+  halo.material.opacity = clamp((t-1)/1.2) * (0.85 + Math.sin(time*2)*0.15);
+  // sparkles orbit
+  spMat.opacity = clamp((t-1.4)/1) * 0.9;
+  for (let i=0;i<SP;i++){
+    const sd = spSeed[i], a = time*(0.2+sd*0.5) + sd*40, r = 1.4 + (sd*7%1)*1.6, y = ((sd*13 + time*0.15*(0.5+sd)) % 1) * 4;
+    spPos[i*3] = Math.cos(a)*r; spPos[i*3+1] = y; spPos[i*3+2] = Math.sin(a)*r;
+  }
+  spGeo.attributes.position.needsUpdate = true;
+
+  controls.update();
+  renderer.render(scene, camera);
+  drawConfetti();
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
