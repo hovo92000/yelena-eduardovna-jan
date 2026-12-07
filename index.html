@@ -54,19 +54,29 @@
   .power h3{font-size:20px;margin:18px 0 10px}
   .power p{color:#d9b9c9;line-height:1.5}
 
-  /* TICKET */
-  .ticket{max-width:760px;margin:0 auto;background:#fff;color:#172b4d;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px #0008;font-family:-apple-system,system-ui,sans-serif}
-  .ticket .top{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;background:#f4f5f7;border-bottom:1px solid #dfe1e6;font-size:14px;color:#5e6c84}
-  .ticket .top b{color:#0052cc}
-  .ticket .body{padding:26px 22px}
-  .ticket h3{font-family:inherit;font-size:22px;letter-spacing:0;margin-bottom:18px}
-  .meta{display:grid;grid-template-columns:140px 1fr;gap:10px 16px;font-size:14px;margin-bottom:20px}
-  .meta dt{color:#5e6c84}
-  .pill{display:inline-block;padding:2px 8px;border-radius:4px;font-weight:700;font-size:12px;text-transform:uppercase}
-  .red{background:#ffebe6;color:#bf2600}.purple{background:#eae6ff;color:#403294}.yellow{background:#fff0b3;color:#7a5c00}
-  .ticket ol{padding-left:20px;line-height:1.8;font-size:15px}
-  .comment{margin-top:20px;padding:14px;border-radius:8px;background:#f4f5f7;font-size:14px;line-height:1.5}
-  .comment b{color:#0052cc}
+  /* DEPLOY GAME */
+  .arena{position:relative;max-width:900px;height:440px;margin:0 auto;border-radius:28px;overflow:hidden;
+    background:radial-gradient(80% 80% at 50% 100%,#3a1229 0%,#1a0b14 70%);border:1px solid #ffffff14;box-shadow:0 30px 80px #0007}
+  .arena::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:40px 40px}
+  .dbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:18px 30px;border:0;border-radius:99px;cursor:pointer;
+    font:800 18px Unbounded;color:#fff;background:linear-gradient(135deg,#3ddc84,#1fa463);box-shadow:0 10px 30px #3ddc8455;
+    transition:left .35s cubic-bezier(.3,1.6,.5,1),top .35s cubic-bezier(.3,1.6,.5,1),background .3s;white-space:nowrap;z-index:2}
+  .dbtn:disabled{cursor:default}
+  .ee{position:absolute;left:24px;bottom:24px;display:flex;align-items:flex-end;gap:12px;z-index:3;max-width:calc(100% - 48px)}
+  .say{padding:12px 16px;border-radius:18px 18px 18px 6px;background:#fff;color:#2a0f1e;font-weight:600;font-size:15px;line-height:1.35;
+    opacity:0;transform:translateY(8px) scale(.95);transition:all .3s cubic-bezier(.2,.8,.2,1)}
+  .say.show{opacity:1;transform:none}
+  .tries{position:absolute;right:20px;top:18px;color:var(--muted);font-size:13px;z-index:3}
+  .progress{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,80%);text-align:center;display:none;z-index:2}
+  .bar{height:14px;border-radius:99px;background:#ffffff14;overflow:hidden;margin:16px 0}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3ddc84,#ff7ab0);transition:width .3s}
+  .plabel{font:600 15px Manrope;color:#e8cbd9}
+  .verdict{display:none;position:absolute;inset:0;z-index:4;place-items:center;text-align:center;padding:24px;background:#1a0b14ee;backdrop-filter:blur(6px)}
+  .verdict h3{font-size:clamp(24px,4vw,40px);color:#ff5c7a;margin-bottom:14px}
+  .verdict p{color:#e8cbd9;line-height:1.6;max-width:520px;margin:0 auto}
+  .verdict button{margin-top:22px;padding:12px 22px;border-radius:99px;border:1px solid #ffffff30;background:#ffffff10;color:#fff;font:600 15px Manrope;cursor:pointer}
+  .shake{animation:shake .5s}
+  @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 
   /* QUOTES */
   .quotes{overflow:hidden;padding:20px 0;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
@@ -153,27 +163,17 @@
 
 <section>
   <div class="wrap">
-    <h2 class="reveal">Типичный <em>тикет</em></h2>
-    <div class="ticket reveal">
-      <div class="top"><span><b>BUG-1337</b> · Project: Всё</span><span>Reopened ×7</span></div>
-      <div class="body">
-        <h3>Разработчик говорит, что «всё работает»</h3>
-        <dl class="meta">
-          <dt>Priority</dt><dd><span class="pill red">Blocker</span></dd>
-          <dt>Status</dt><dd><span class="pill purple">Reopened</span></dd>
-          <dt>Reporter</dt><dd>Елена Эдуардовна</dd>
-          <dt>Assignee</dt><dd>Разработчик, который был уверен в себе</dd>
-          <dt>Environment</dt><dd><span class="pill yellow">Любое, где она</span></dd>
-        </dl>
-        <b>Steps to reproduce:</b>
-        <ol>
-          <li>Получить от разработчика сообщение «готово, можно тестить».</li>
-          <li>Открыть страницу.</li>
-          <li>Нажать на любую кнопку.</li>
-        </ol>
-        <p style="margin-top:12px;font-size:15px"><b>Ожидаемый результат:</b> работает. <b>Фактический:</b> нет.</p>
-        <div class="comment"><b>Разработчик:</b> не воспроизводится 🤷<br><b>Елена Эдуардовна:</b> приложила видео, 4 скриншота, логи и HAR-файл.</div>
-      </div>
+    <h2 class="reveal">Попробуй <em>задеплоить</em> сам</h2>
+    <div class="arena reveal" id="arena">
+      <div class="tries" id="tries">Попыток: 0</div>
+      <button class="dbtn" id="dbtn">🚀 Задеплоить в прод</button>
+      <div class="progress" id="progress"><div class="plabel" id="plabel">Деплой…</div><div class="bar"><i id="pbar"></i></div></div>
+      <div class="ee"><div class="ava">ЕЭ</div><div class="say" id="say"></div></div>
+      <div class="verdict" id="verdict"><div>
+        <h3>❌ Деплой отклонён</h3>
+        <p><b>Причина:</b> Елена Эдуардовна.<br><b>Найден баг:</b> кнопка деплоя убегает от пользователя. Severity: Blocker.<br>Тикет заведён, деплой переносится на «когда-нибудь».</p>
+        <button id="again">↻ Попробовать ещё раз</button>
+      </div></div>
     </div>
   </div>
 </section>
@@ -240,6 +240,40 @@
   document.querySelectorAll('[data-count]').forEach(el => co.observe(el));
   // squash the bugs
   document.querySelectorAll('.bug').forEach(b => { b.style.pointerEvents='auto'; b.style.cursor='pointer'; b.onclick = () => b.classList.add('dead'); });
+  // deploy mini-game
+  (() => {
+    const arena = document.getElementById('arena'), btn = document.getElementById('dbtn'), say = document.getElementById('say'),
+      tries = document.getElementById('tries'), prog = document.getElementById('progress'), pbar = document.getElementById('pbar'),
+      plabel = document.getElementById('plabel'), verdict = document.getElementById('verdict');
+    const lines = ['А ты точно это тестировал?','Не так быстро 🙂','Я ещё не проверила в Safari','Куда? Там 3 бага','Деплой кднес? Нет.','Сначала регресс','Переоткрыла','Пятница же. Нет.','Ладно, жми… 😏'];
+    let n = 0, sayT;
+    const talk = t => { say.textContent = t; say.classList.add('show'); clearTimeout(sayT); sayT = setTimeout(() => say.classList.remove('show'), 2200); };
+    const run = () => {
+      if (n >= 8) return false;
+      n++; tries.textContent = 'Попыток: ' + n;
+      const r = arena.getBoundingClientRect(), bw = btn.offsetWidth, bh = btn.offsetHeight;
+      const x = bw/2 + 20 + Math.random()*(r.width - bw - 40), y = bh/2 + 50 + Math.random()*(r.height - bh - 160);
+      btn.style.left = x + 'px'; btn.style.top = y + 'px';
+      talk(lines[n-1]);
+      if (n === 8) btn.style.background = 'linear-gradient(135deg,#ffb020,#ff6a3d)';
+      return true;
+    };
+    btn.addEventListener('mouseenter', run);
+    btn.addEventListener('touchstart', e => { if (run()) e.preventDefault(); }, {passive:false});
+    btn.addEventListener('click', () => {
+      if (n < 8) { run(); return; }
+      btn.style.display = 'none'; prog.style.display = 'block'; say.classList.remove('show');
+      const steps = [[12,'Собираем билд…'],[37,'Прогоняем тесты…'],[64,'Заливаем на сервер…'],[88,'Почти готово…'],[99,'Ждём аппрув QA…']];
+      steps.forEach(([v,l],i) => setTimeout(() => { pbar.style.width = v + '%'; plabel.textContent = l + ' ' + v + '%'; }, 500 + i*900));
+      setTimeout(() => talk('Стоп.'), 5200);
+      setTimeout(() => { arena.classList.add('shake'); verdict.style.display = 'grid'; }, 6400);
+    });
+    document.getElementById('again').onclick = () => {
+      n = 0; tries.textContent = 'Попыток: 0'; verdict.style.display = 'none'; arena.classList.remove('shake');
+      prog.style.display = 'none'; pbar.style.width = 0; btn.style.display = ''; btn.style.background = '';
+      btn.style.left = '50%'; btn.style.top = '50%';
+    };
+  })();
   // chat messages pop in one by one
   const chatIO = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return; chatIO.disconnect();
