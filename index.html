@@ -78,14 +78,6 @@
   .shake{animation:shake .5s}
   @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 
-  /* QUOTES */
-  .quotes{overflow:hidden;padding:20px 0;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-  .track{display:flex;gap:20px;width:max-content;animation:marq 40s linear infinite}
-  .quotes:hover .track{animation-play-state:paused}
-  @keyframes marq{to{transform:translateX(-50%)}}
-  .q{padding:22px 28px;border-radius:99px;background:#ffffff0a;border:1px solid #ffffff14;font-size:20px;white-space:nowrap}
-  .q::before{content:"«";color:var(--pink2)}.q::after{content:"»";color:var(--pink2)}
-
   /* CHAT */
   .chat{max-width:620px;margin:0 auto;padding:28px 22px;border-radius:28px;background:#1d0e18;border:1px solid #ffffff12;box-shadow:0 30px 80px #0007}
   .chat-head{display:flex;align-items:center;gap:12px;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid #ffffff12}
@@ -174,16 +166,6 @@
         <p><b>Причина:</b> Елена Эдуардовна.<br><b>Найден баг:</b> кнопка деплоя убегает от пользователя. Severity: Blocker.<br>Тикет заведён, деплой переносится на «когда-нибудь».</p>
         <button id="again">↻ Попробовать ещё раз</button>
       </div></div>
-    </div>
-  </div>
-</section>
-
-<section style="padding-left:0;padding-right:0">
-  <div class="wrap" style="padding:0 24px"><h2 class="reveal">Цитаты <em>великой</em></h2></div>
-  <div class="quotes">
-    <div class="track">
-      <div class="q">А вы точно это тестировали?</div><div class="q">Это не фича, это баг</div><div class="q">Переоткрыла</div><div class="q">На моём устройстве воспроизводится</div><div class="q">Почистила кэш. Не помогло</div><div class="q">А если нажать два раза?</div><div class="q">Где описание задачи?</div><div class="q">В Safari не работает</div>
-      <div class="q">А вы точно это тестировали?</div><div class="q">Это не фича, это баг</div><div class="q">Переоткрыла</div><div class="q">На моём устройстве воспроизводится</div><div class="q">Почистила кэш. Не помогло</div><div class="q">А если нажать два раза?</div><div class="q">Где описание задачи?</div><div class="q">В Safari не работает</div>
     </div>
   </div>
 </section>
