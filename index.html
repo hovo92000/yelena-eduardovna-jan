@@ -144,7 +144,7 @@
    <div class="hero-fig" id="heroFig">
     <canvas id="yelena" aria-label="3D Елена Эдуардовна"></canvas>
     <div class="bubble" id="bubble"></div>
-    <div class="fig-hint">нажми на меня</div>
+    <div class="fig-hint">↔ покрути меня · нажми на меня</div>
    </div>
   </div>
 </section>
@@ -342,7 +342,7 @@ function smoothNormals(g){
 }
 
 let model = null, born = null;
-new GLTFLoader().load('yelena.glb?v=5', gltf => {
+new GLTFLoader().load('yelena.glb?v=6', gltf => {
   model = gltf.scene;
   model.traverse(o => {
     if (!o.isMesh) return;
@@ -362,12 +362,10 @@ new GLTFLoader().load('yelena.glb?v=5', gltf => {
 });
 
 // ---- interaction: drag to spin, otherwise she looks towards the cursor ----
-// the model is built from a single front picture, so its sides are rough: keep the turn small
-const YAW_MAX = 0.42, clampYaw = y => Math.max(-YAW_MAX, Math.min(YAW_MAX, y));
 let yaw = 0, vel = 0, dragging = false, lastX = 0, look = 0, hop = -1;
 cv.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; vel = 0; downX = e.clientX; cv.setPointerCapture(e.pointerId); });
 let downX = 0;
-cv.addEventListener('pointermove', e => { if (!dragging) return; const dx = e.clientX - lastX; lastX = e.clientX; yaw = clampYaw(yaw + dx * 0.006); vel = dx * 0.006; });
+cv.addEventListener('pointermove', e => { if (!dragging) return; const dx = e.clientX - lastX; lastX = e.clientX; yaw += dx * 0.012; vel = dx * 0.012; });
 const up = e => { if (!dragging) return; dragging = false; if (Math.abs(e.clientX - downX) < 6) poke(); };
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', () => dragging = false);
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse') look = (e.clientX / innerWidth - 0.5) * 0.4; });
@@ -407,16 +405,16 @@ let prev = performance.now();
   const t = (now - born) / 1000, time = now / 1000;
 
   if (!dragging){
-    yaw = clampYaw(yaw + vel); vel *= Math.pow(0.04, dt);                       // inertia
+    yaw += vel; vel *= Math.pow(0.04, dt);                       // inertia
     if (Math.abs(vel) < 0.002){                                   // then settle back facing the viewer
-      const goal = look;
+      const goal = look + Math.round((yaw - look) / (Math.PI*2)) * Math.PI*2;
       yaw += (goal - yaw) * (1 - Math.pow(0.08, dt));
     }
   }
   // entrance: spin in from below
   const k = clamp(t / 1.6);
   const intro = (1 - (1 - k) ** 3);
-  pivot.rotation.y = yaw - (1 - intro) * 0.5;
+  pivot.rotation.y = yaw - (1 - intro) * Math.PI * 2;
   pivot.position.y = -0.6 * (1 - easeOutBack(k));
   // idle breathing + hop when poked
   const h = hop < 0 ? 1 : (now - hop) / 1000;
