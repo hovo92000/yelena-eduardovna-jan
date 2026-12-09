@@ -342,7 +342,7 @@ function smoothNormals(g){
 }
 
 let model = null, born = null;
-new GLTFLoader().load('yelena.glb?v=4', gltf => {
+new GLTFLoader().load('yelena.glb?v=5', gltf => {
   model = gltf.scene;
   model.traverse(o => {
     if (!o.isMesh) return;
@@ -386,7 +386,7 @@ function resize(){
   // fit the whole figure (height H) with some headroom, also on narrow canvases
   const fitH = (H * 1.03) / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
   const fitW = fitH * Math.max(1, 0.4 / camera.aspect);
-  camera.position.set(0, 0.56, Math.max(fitH, fitW));
+  camera.position.set(0, 0.8, Math.max(fitH, fitW));   // eye level with her head, so the chin underside stays hidden
   camera.lookAt(target);
   camera.updateProjectionMatrix();
 }
