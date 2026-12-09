@@ -342,7 +342,7 @@ function smoothNormals(g){
 }
 
 let model = null, born = null;
-new GLTFLoader().load('yelena.glb?v=6', gltf => {
+new GLTFLoader().load('yelena.glb?v=7', gltf => {
   model = gltf.scene;
   model.traverse(o => {
     if (!o.isMesh) return;
