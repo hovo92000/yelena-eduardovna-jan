@@ -307,12 +307,12 @@ renderer.toneMappingExposure = 1.1;
 
 const scene = new THREE.Scene();
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.55;
+scene.environmentIntensity = 0.3;
 const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 50);
-const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(1.5, 2.5, 3); scene.add(key);
-const rim = new THREE.DirectionalLight(0xff6fa8, 4); rim.position.set(-2, 1.5, -2.5); scene.add(rim);
-const rim2 = new THREE.DirectionalLight(0xff9ac4, 2); rim2.position.set(2.5, 1, -1.5); scene.add(rim2);
-scene.add(new THREE.AmbientLight(0xffe6f0, 0.5));
+const key = new THREE.DirectionalLight(0xffffff, 0.9); key.position.set(1.5, 2.5, 3); scene.add(key);
+const rim = new THREE.DirectionalLight(0xff6fa8, 2.6); rim.position.set(-2, 1.5, -2.5); scene.add(rim);
+const rim2 = new THREE.DirectionalLight(0xff9ac4, 1.2); rim2.position.set(2.5, 1, -1.5); scene.add(rim2);
+scene.add(new THREE.AmbientLight(0xffe6f0, 0.25));
 
 // soft floor shadow + pink glow
 function radial(stops){ const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const gr = g.createRadialGradient(64,64,0,64,64,64); stops.forEach(([o,col]) => gr.addColorStop(o,col)); g.fillStyle = gr; g.fillRect(0,0,128,128); return new THREE.CanvasTexture(c); }
@@ -342,12 +342,15 @@ function smoothNormals(g){
 }
 
 let model = null, born = null;
-new GLTFLoader().load('yelena.glb', gltf => {
+new GLTFLoader().load('yelena.glb?v=2', gltf => {
   model = gltf.scene;
   model.traverse(o => {
     if (!o.isMesh) return;
-    smoothNormals(o.geometry);
-    o.material = new THREE.MeshStandardMaterial({ map: o.material.map, roughness: 0.72, metalness: 0 });
+    if (!o.geometry.attributes.normal) smoothNormals(o.geometry);
+    const map = o.material.map; map.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    // the texture already carries the painted lighting of the original picture,
+    // so half of it is emitted as-is and scene lights only add shape and the pink rim
+    o.material = new THREE.MeshStandardMaterial({ map, emissiveMap: map, emissive: 0x8a8a8a, roughness: 0.8, metalness: 0 });
   });
   const bb = new THREE.Box3().setFromObject(model), size = bb.getSize(new THREE.Vector3()), ctr = bb.getCenter(new THREE.Vector3());
   const s = H / size.y;
