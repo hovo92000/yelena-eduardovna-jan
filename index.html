@@ -342,7 +342,7 @@ function smoothNormals(g){
 }
 
 let model = null, born = null;
-new GLTFLoader().load('yelena.glb?v=3', gltf => {
+new GLTFLoader().load('yelena.glb?v=4', gltf => {
   model = gltf.scene;
   model.traverse(o => {
     if (!o.isMesh) return;
@@ -368,7 +368,7 @@ let downX = 0;
 cv.addEventListener('pointermove', e => { if (!dragging) return; const dx = e.clientX - lastX; lastX = e.clientX; yaw += dx * 0.012; vel = dx * 0.012; });
 const up = e => { if (!dragging) return; dragging = false; if (Math.abs(e.clientX - downX) < 6) poke(); };
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', () => dragging = false);
-addEventListener('pointermove', e => { if (e.pointerType === 'mouse') look = (e.clientX / innerWidth - 0.5) * 0.9; });
+addEventListener('pointermove', e => { if (e.pointerType === 'mouse') look = (e.clientX / innerWidth - 0.5) * 0.4; });
 
 const lines = ['Глухд эм днелу 🙂', 'А у меня не работает', 'Steps to reproduce?', 'Баг заведён 🐞', 'Деплой? Не сегодня', 'Переоткрыла тикет', 'Это не фича, это баг'];
 let li = 0, bubbleTimer;
